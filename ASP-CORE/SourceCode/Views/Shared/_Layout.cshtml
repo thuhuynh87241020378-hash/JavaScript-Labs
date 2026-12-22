@@ -1,0 +1,21 @@
+@inject IConfiguration Configuration
+<!doctype html>
+<html lang="vi">
+<head>
+ <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+ <title>@ViewData["Title"] · CinemaBox</title>
+ <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+</head>
+<body>
+ <header class="header"><div class="nav wrap">
+  <a class="logo" asp-controller="Movies" asp-action="Index"><span>▶</span> CinemaBox</a>
+  <nav><a asp-controller="Movies" asp-action="Index">Cửa hàng</a><a asp-controller="Genres" asp-action="Index">Thể loại</a></nav>
+  <partial name="_LoginPartial"/>
+ </div></header>
+ <main class="wrap main">
+ @if(TempData["Error"] is string msg){<p class="alert alert-error">@msg</p>}
+ @RenderBody()
+ </main>
+ <footer><div class="wrap">© @DateTime.Now.Year · @Configuration["Student:StudentId"] · @Configuration["Student:FullName"] <span>CinemaBox | ASP.NET Core MVC</span></div></footer>
+ @await RenderSectionAsync("Scripts",required:false)
+</body></html>

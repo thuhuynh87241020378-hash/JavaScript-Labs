@@ -1,0 +1,4 @@
+@model IEnumerable<Genre>
+@{ViewData["Title"]="Thể loại";}
+<section class="section-heading"><div><h1>Quản lý thể loại</h1><p>Danh sách thể loại phim hiện có.</p></div>@if(User.Identity?.IsAuthenticated==true){<a class="btn" asp-action="Create">+ Thêm thể loại</a>}</section>
+<div class="panel table-wrap"><table><thead><tr><th>ID</th><th>Tên</th><th>Thao tác</th></tr></thead><tbody>@foreach(var item in Model){<tr><td>@item.ID</td><td>@item.Name</td><td><a asp-action="Details" asp-route-id="@item.ID">Chi tiết</a> @if(User.Identity?.IsAuthenticated==true){<span> · </span><a asp-action="Edit" asp-route-id="@item.ID">Sửa</a><span> · </span><a asp-action="Delete" asp-route-id="@item.ID">Xóa</a>}</td></tr>}</tbody></table></div>

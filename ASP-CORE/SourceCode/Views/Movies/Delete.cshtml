@@ -1,0 +1,11 @@
+@model Movie
+@{
+    ViewData["Title"] = "Xóa phim";
+}
+<section class="panel form-panel">
+    <h1>Xóa phim?</h1>
+    <p>Bạn có chắc muốn xóa <strong>@Model.Title</strong> không?</p>
+    <p>Không thể xóa phim đã có trong đơn hàng.</p>
+    <form asp-action="Delete" asp-route-id="@Model.ID" method="post"><button class="btn btn-danger" type="submit">Xác
+        nhận xóa</button> <a asp-action="Index" class="btn btn-secondary">Hủy</a></form>
+    </section>

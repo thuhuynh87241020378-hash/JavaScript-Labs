@@ -1,0 +1,55 @@
+@model IEnumerable<Movie>
+@{
+    ViewData["Title"] = "Cửa hàng phim";
+}
+<section class="hero">
+    <div><span class="eyebrow">CINEMABOX · PHIM HƯ CẤU</span>
+        <h1>Phim hay,<br />khoảnh khắc đáng nhớ.</h1>
+        <p>Khám phá các bộ phim, chọn thể loại yêu thích và đặt hàng nhanh chóng.</p><a href="#catalog" class="btn">Khám
+        phá ngay</a>
+    </div>
+    <div class="hero-art"><span>▶</span><small>YOUR NEXT STORY</small></div>
+</section>
+<section id="catalog" class="section-heading">
+    <div>
+        <p class="eyebrow">DANH MỤC</p>
+        <h2>Phim đang mở bán</h2>
+    </div>@if(User.Identity?.IsAuthenticated==true){
+    <a class="btn btn-secondary" asp-action="Create">+ Thêm phim</a>
+}
+</section>
+<form method="get" class="filter">
+    <input name="search" value="@ViewData["Search"]" placeholder="Tìm tên phim..." aria-label="Tìm tên phim" />
+    <select name="genreID" asp-items="ViewBag.GenreID" aria-label="Thể loại">
+        <option value="">Tất cả thể loại</option>
+    </select><button class="btn" type="submit">Tìm kiếm</button><a asp-action="Index">Đặt lại</a>
+</form>
+<div class="movie-grid">
+    @foreach (var item in Model)
+    {
+        <article class="movie-card">
+            <a asp-action="Details" asp-route-id="@item.ID"><img src="@(item.PicturePath??"/images/no-image.jpg")"
+                                                                     alt="Poster @item.Title" loading="lazy" /></a>
+                <div class="card-body">
+                    <div class="meta"><span>@item.GenreObj?.Name</span><span class="rating">★ @item.Rated.ToString("0.0")</span>
+                    </div>
+                    <h3><a asp-action="Details" asp-route-id="@item.ID">@item.Title</a></h3>
+                    <p class="summary">@item.Summary</p>
+                    <p class="muted">Phát hành @item.ReleaseDate.ToString("dd/MM/yyyy")</p>
+                    <div class="card-actions"><strong>@item.Price.ToString("N0") đ</strong>
+                        <form asp-action="AddToCart" asp-route-id="@item.ID" method="post"><button class="btn"
+                                                                                                       type="submit">Mua</button></form>
+                        </div>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <div class="admin"><a asp-action="Edit"
+                                                      asp-route-id="@item.ID">Sửa</a><a asp-action="Delete" asp-route-id="@item.ID">Xóa</a></div>
+                            }
+                        </div>
+                    </article>
+                }
+            </div>
+            @if (!Model.Any())
+            {
+                <p class="panel">Không tìm thấy phim phù hợp.</p>
+            }

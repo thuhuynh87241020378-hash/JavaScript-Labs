@@ -1,0 +1,17 @@
+@model Movie
+@{
+    ViewData["Title"] = Model.Title;
+}
+<section class="panel details"><img src="@(Model.PicturePath ?? "/images/no-image.jpg")" alt="Poster @Model.Title" />
+    <div>
+        <p class="eyebrow">@Model.GenreObj?.Name</p>
+        <h1>@Model.Title</h1>
+        <p class="rating">★ @Model.Rated.ToString("0.0") / 5</p>
+        <p>@Model.Summary</p>
+        <p>Ngày phát hành: @Model.ReleaseDate.ToString("dd/MM/yyyy")</p>
+        <h2>@Model.Price.ToString("N0") đ</h2>
+        <form asp-action="AddToCart" asp-route-id="@Model.ID" method="post"><button class="btn">Thêm vào giỏ</button>
+        </form>
+        <p><a asp-action="Index">← Quay lại cửa hàng</a></p>
+    </div>
+</section>

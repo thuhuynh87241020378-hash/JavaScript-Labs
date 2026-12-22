@@ -1,0 +1,33 @@
+@model ShippingDetail
+@{
+    ViewData["Title"] = "Checkout"; var cart = Context.Session.Get<Cart>("HoaDon");
+}
+<h1>Thông tin giao hàng</h1>
+<div class="checkout-grid">
+    <section class="panel">
+        <h2>Checkout now</h2>
+        <form asp-action="Checkout" method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="field"><label asp-for="Name"></label><input asp-for="Name" /><span asp-validation-for="Name"
+                                                                                               class="text-danger"></span></div>
+                <div class="field"><label asp-for="Email"></label><input asp-for="Email" /><span asp-validation-for="Email"
+                                                                                                     class="text-danger"></span></div>
+                    <div class="field"><label asp-for="Address"></label><textarea asp-for="Address" rows="3"></textarea><span
+                        asp-validation-for="Address" class="text-danger"></span></div>
+                        <div class="field"><label asp-for="Mobile"></label><input asp-for="Mobile" type="tel" /><span
+                            asp-validation-for="Mobile" class="text-danger"></span></div>
+                            <button class="btn" type="submit">Hoàn thành đơn hàng</button>
+                        </form>
+                    </section>
+                    <aside class="panel">
+                        <h2>Đơn hàng</h2>@foreach(var item in cart.Items){
+                        <p>@item.Quantity × @item.Title
+                            <strong>@((item.Price*item.Quantity).ToString("N0")) đ</strong></p>
+                        }
+                        <hr />
+                        <h3>Tổng: @cart.Total.ToString("N0") đ</h3><a asp-action="Cart">Sửa giỏ hàng</a>
+                    </aside>
+                </div>
+                @section Scripts {
+                    <partial name="_ValidationScriptsPartial" />
+                }

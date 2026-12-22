@@ -1,0 +1,3 @@
+@model Genre
+@{ViewData["Title"]=Model.Name;}
+<section class="panel"><h1>@Model.Name</h1><p>Mã: @Model.ID</p><p>Số phim: @Model.Movies.Count</p><ul>@foreach(var movie in Model.Movies){<li><a asp-controller="Movies" asp-action="Details" asp-route-id="@movie.ID">@movie.Title</a></li>}</ul><a asp-action="Index">← Quay lại</a></section>

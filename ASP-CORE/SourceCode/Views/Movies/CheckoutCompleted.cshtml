@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Hoàn thành"; var orderId = TempData["OrderId"]; var emailSent = TempData["EmailSent"] is bool
+    sent && sent;
+}
+<section class="panel completed">
+    <div class="checkmark">✓</div>
+    <h1>Thanks!</h1>
+    @if (orderId != null)
+    {
+        <p>Đơn hàng #@orderId đã được ghi nhận.</p>
+        <p>@(emailSent ? "Đã gửi email xác nhận đơn hàng." : "Đơn hàng đã lưu. Email chưa được gửi (kiểm tra cấu hình SMTP nếu cần).")</p>
+    }
+    else
+    {
+
+        <p>Bạn có thể tiếp tục khám phá cửa hàng.</p>
+    }
+    <a class="btn" asp-action="Index">Tiếp tục mua sắm</a>
+</section>

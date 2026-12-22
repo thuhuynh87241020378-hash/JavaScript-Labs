@@ -1,0 +1,4 @@
+@model Movie
+@{ViewData["Title"]="Thêm phim";}
+<section class="panel form-panel"><h1>Thêm phim mới</h1><p>Điền thông tin và chọn ảnh poster.</p><form asp-action="Create" method="post" enctype="multipart/form-data"><partial name="_Form" model="Model"/><button type="submit" class="btn">Lưu phim</button><a class="btn btn-secondary" asp-action="Index">Hủy</a></form></section>
+@section Scripts{<partial name="_ValidationScriptsPartial"/>}

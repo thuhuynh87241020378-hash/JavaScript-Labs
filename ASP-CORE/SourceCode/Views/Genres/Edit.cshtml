@@ -1,0 +1,4 @@
+@model Genre
+@{ViewData["Title"]="Sửa thể loại";}
+<section class="panel form-panel"><h1>Sửa thể loại</h1><form asp-action="Edit" asp-route-id="@Model.ID" method="post"><input asp-for="ID" type="hidden"/><partial name="_Form" model="Model"/><button class="btn" type="submit">Lưu</button> <a asp-action="Index" class="btn btn-secondary">Hủy</a></form></section>
+@section Scripts{<partial name="_ValidationScriptsPartial"/>}

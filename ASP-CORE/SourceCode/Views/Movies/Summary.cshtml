@@ -1,0 +1,4 @@
+@model Cart
+<a class="basket" asp-controller="Movies" asp-action="Cart" title="Giỏ hàng">Giỏ hàng <span>@Model.Count</span> ·
+    @Model.Total.ToString("N0") đ</a>
+    
